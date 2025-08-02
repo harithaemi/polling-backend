@@ -1,3 +1,4 @@
+require('dotenv').config();
 const express = require('express');
 const http = require('http');
 const cors = require('cors');
@@ -18,7 +19,7 @@ const io = new Server(server, {
 });
 
 // 🔗 Connect to MongoDB
-mongoose.connect('mongodb://localhost:27017/pollingApp', {
+mongoose.connect(process.env.MONGO_URI, {
   useNewUrlParser: true,
   useUnifiedTopology: true
 })
@@ -108,7 +109,7 @@ app.delete('/polls', async (req, res) => {
 });
 
 // 🟢 Start Server
-const PORT = 4000;
+const PORT = process.env.PORT || 4000;
 server.listen(PORT, () => {
   console.log(`🚀 Server running at http://localhost:${PORT}`);
 });
